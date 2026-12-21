@@ -262,6 +262,15 @@
       appearance: none;
     }
 
+    input[type="date"]::-webkit-datetime-edit,
+    input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    input[type="date"]::-webkit-datetime-edit-text,
+    input[type="date"]::-webkit-datetime-edit-month-field,
+    input[type="date"]::-webkit-datetime-edit-day-field,
+    input[type="date"]::-webkit-datetime-edit-year-field {
+      text-transform: lowercase !important;
+    }
+
     .overflow-x-auto {
       -webkit-overflow-scrolling: touch;
     }
@@ -348,7 +357,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col lg:flex-row">
 
-  <!-- NAVBAR ATAS TETAP (FIXED) + HAMBURGER MENU UNTUK HP -->
+  <!-- NAVBAR ATAS TETAP (FIXED) UNTUK HP (TANPA HAMBURGER MENU) -->
   <header class="lg:hidden fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs" style="padding-top: env(safe-area-inset-top);">
     <div class="px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -363,74 +372,20 @@
       <div class="flex items-center gap-2 shrink-0">
         <button
           type="button"
-          id="btnHamburgerMobile"
-          aria-label="Buka Menu Navigasi"
-          aria-expanded="false"
-          onclick="toggleMenuHamburgerMobile()"
+          onclick="toggleModeTema()"
+          aria-label="Ubah Mode Gelap atau Terang"
           class="p-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-700 hover:text-blue-700 border border-slate-200 transition shrink-0"
         >
-          <svg id="ikonHamburgerBuka" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <svg class="ikon-tema-gelap w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
-          <svg id="ikonHamburgerTutup" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          <svg class="ikon-tema-terang hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="drawerMenuMobile" class="hidden border-t border-slate-200 bg-white px-4 py-4 space-y-4 shadow-lg max-h-[82vh] overflow-y-auto">
-      <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-xs shadow-2xs shrink-0">
-          PK
-        </div>
-        <div>
-          <p class="text-sm font-bold text-slate-900 leading-tight">Log Peti Kemas</p>
-          <p class="text-[11px] text-slate-500">Pencatatan &amp; Rekap Dermaga</p>
-        </div>
-      </div>
-
-      <nav aria-label="Menu Navigasi HP" class="space-y-1.5">
-        <p class="px-1 text-[11px] font-semibold text-slate-400 tracking-wider">Pilih Halaman</p>
-        <button type="button" id="nav-mobile-pencatatan" onclick="pilihHalamanMenu('pencatatan')" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-2xs transition">
-          <span>Input Data Peti Kemas</span>
-        </button>
-        <button type="button" id="nav-mobile-rekap-harian" onclick="pilihHalamanMenu('rekap-harian')" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition">
-          <span>Rekapitulasi Harian</span>
-        </button>
-        <button type="button" id="nav-mobile-rekap-bulanan" onclick="pilihHalamanMenu('rekap-bulanan')" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition">
-          <span>Rekapitulasi Bulanan</span>
-        </button>
-        <button type="button" id="nav-mobile-rekap-tahunan" onclick="pilihHalamanMenu('rekap-tahunan')" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition">
-          <span>Rekapitulasi Tahunan</span>
-        </button>
-
-        <div class="pt-2 space-y-1.5">
-          <button type="button" onclick="tutupMenuHamburgerMobile(); bukaModalSpreadsheet();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 border border-slate-200 transition">
-            <span>Atur URL &amp; Script Sheet</span>
-            <span id="badgeKoneksiSheetMobile" class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Belum</span>
-          </button>
-          <button type="button" onclick="toggleModeTema()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 border border-slate-200 transition">
-            <span class="flex items-center gap-2">
-              <span class="ikon-tema-gelap">🌙</span>
-              <span class="ikon-tema-terang hidden">☀️</span>
-              <span class="label-tema-teks">Mode Gelap</span>
-            </span>
-            <span class="label-tema-badge text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold">Terang</span>
-          </button>
-        </div>
-      </nav>
-
-      <div class="pt-3 border-t border-slate-100 space-y-2">
-        <button type="button" onclick="tutupMenuHamburgerMobile(); sinkronKeSpreadsheet();" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-2xs transition">
-          Kirim Data Sekarang
         </button>
       </div>
     </div>
   </header>
-
-  <!-- BACKDROP MENU HAMBURGER MOBILE -->
-  <div id="backdropMenuMobile" onclick="tutupMenuHamburgerMobile()" class="lg:hidden fixed inset-0 z-30 hidden bg-slate-900/30 backdrop-blur-2xs"></div>
 
   <!-- NAVBAR SAMPING KIRI (SIDEBAR) DESKTOP -->
   <aside id="sidebarNav" class="hidden lg:flex lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:w-60 bg-white border-r border-slate-200 flex-col justify-between shadow-sm">
@@ -448,28 +403,49 @@
       <nav class="p-3 space-y-1">
         <p class="px-3 text-[11px] font-semibold text-slate-400 mb-1.5">Menu Navigasi</p>
         <button type="button" id="nav-pencatatan" onclick="pilihHalamanMenu('pencatatan')" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
           <span>Input Data Peti Kemas</span>
         </button>
         <button type="button" id="nav-rekap-harian" onclick="pilihHalamanMenu('rekap-harian')" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
           <span>Rekapitulasi Harian</span>
         </button>
         <button type="button" id="nav-rekap-bulanan" onclick="pilihHalamanMenu('rekap-bulanan')" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
           <span>Rekapitulasi Bulanan</span>
         </button>
         <button type="button" id="nav-rekap-tahunan" onclick="pilihHalamanMenu('rekap-tahunan')" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
           <span>Rekapitulasi Tahunan</span>
         </button>
 
         <div class="pt-2 mt-2 border-t border-slate-100 space-y-1.5">
           <button type="button" onclick="bukaModalSpreadsheet()" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-blue-50 text-slate-700 border border-slate-200 transition">
-            <span>Atur URL &amp; Script Sheet</span>
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+              </svg>
+              <span>Script Sheet</span>
+            </span>
             <span id="badgeKoneksiSheet" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Belum</span>
           </button>
 
           <button type="button" onclick="toggleModeTema()" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-blue-50 text-slate-700 border border-slate-200 transition">
-            <span class="flex items-center gap-1.5">
-              <span class="ikon-tema-gelap">🌙</span>
-              <span class="ikon-tema-terang hidden">☀️</span>
+            <span class="flex items-center gap-2">
+              <svg class="ikon-tema-gelap w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+              <svg class="ikon-tema-terang hidden w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
               <span class="label-tema-teks">Mode Gelap</span>
             </span>
             <span class="label-tema-badge text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">Terang</span>
@@ -496,7 +472,7 @@
   </aside>
 
   <!-- KONTEN UTAMA -->
-  <main class="main-content flex-1 pt-20 sm:pt-20 lg:pt-8 lg:ml-60 p-3.5 sm:p-6 lg:p-8 max-w-full" style="padding-top: calc(env(safe-area-inset-top) + 4.75rem);">
+  <main class="main-content flex-1 pt-20 pb-24 sm:pt-20 lg:pt-8 lg:pb-8 lg:ml-60 p-3.5 sm:p-6 lg:p-8 max-w-full" style="padding-top: calc(env(safe-area-inset-top) + 4.75rem); padding-bottom: calc(env(safe-area-inset-bottom) + 5.75rem);">
     <div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
 
       <!-- BAGIAN 0: DASHBOARD RINGKASAN & ANALITIK OPERASIONAL -->
@@ -705,7 +681,7 @@
 
       <!-- BAGIAN 1: FORM PENCATATAN AKTIVITAS -->
       <section id="bagian-input" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-        <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-slate-900">
               <span>Form Pencatatan Peti Kemas</span>
@@ -713,15 +689,15 @@
           </div>
         </div>
 
-        <form id="formPetiKemas" onsubmit="simpanCatatanPetiKemas(event)" class="p-5 space-y-5">
+        <form id="formPetiKemas" onsubmit="simpanCatatanPetiKemas(event)" class="px-5 pt-3.5 pb-5 space-y-4">
           <input type="hidden" id="editIdBaris" value="" />
 
           <!-- Informasi Kapal & Perusahaan Pelayaran -->
-          <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-3.5">
+            <!-- Data Kapal & Perusahaan Pelayaran -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
-                <p class="text-sm font-bold text-slate-900">Data Kapal &amp; Perusahaan Pelayaran</p>
-                <p class="text-xs text-slate-500 mt-0.5">Satu kali kegiatan untuk satu kapal dan satu perusahaan pelayaran.</p>
+                <p class="text-xs font-bold text-slate-800">Data Kapal &amp; Perusahaan Pelayaran</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto">
                 <div>
@@ -740,6 +716,33 @@
                     id="inputPerusahaanPelayaran"
                     oninput="formatInputKapital(this); sinkronkanInfoKapalPelayaran();"
                     class="form-control-seragam teks-kapital w-full sm:w-56 border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none font-semibold text-slate-900"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Periode Kegiatan (Acuan Rekap Bulanan Lintas Bulan) -->
+            <div class="pt-3 border-t border-blue-200/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Periode Kegiatan</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto">
+                <div>
+                  <label for="inputTanggalMulaiKegiatan" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Mulai Kegiatan</label>
+                  <input
+                    type="date"
+                    id="inputTanggalMulaiKegiatan"
+                    onchange="saatPeriodeKegiatanBerubah(true)"
+                    class="form-control-seragam w-full sm:w-56 border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none font-medium text-slate-900"
+                  />
+                </div>
+                <div>
+                  <label for="inputTanggalSelesaiKegiatan" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Selesai Kegiatan</label>
+                  <input
+                    type="date"
+                    id="inputTanggalSelesaiKegiatan"
+                    onchange="saatPeriodeKegiatanBerubah(false)"
+                    class="form-control-seragam w-full sm:w-56 border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none font-medium text-slate-900"
                   />
                 </div>
               </div>
@@ -794,8 +797,8 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-end">
-              <button type="button" onclick="simpanSesiHarian()" class="form-btn-seragam px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-2xs transition">
+            <div class="flex items-center justify-center">
+              <button type="button" onclick="simpanSesiHarian()" class="form-btn-seragam min-w-[210px] px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-2xs transition">
                 Simpan Waktu Kegiatan
               </button>
             </div>
@@ -904,8 +907,8 @@
             </div>
 
             <!-- Tombol Simpan -->
-            <div class="flex items-end gap-2 md:col-span-2 lg:col-span-3">
-              <button type="submit" id="btnSubmitForm" class="form-btn-seragam flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-2xs transition">
+            <div class="flex items-center justify-center gap-2 md:col-span-2 lg:col-span-3">
+              <button type="submit" id="btnSubmitForm" class="form-btn-seragam min-w-[210px] px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-2xs transition">
                 Simpan Catatan
               </button>
               <button type="button" id="btnBatalEdit" onclick="resetFormPetiKemas()" class="form-btn-seragam hidden bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
@@ -1298,8 +1301,54 @@
   </div>
 
   <!-- TOAST NOTIFIKASI -->
-  <div id="toastNotifikasi" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg">
+  <div id="toastNotifikasi" class="fixed bottom-24 lg:bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg">
   </div>
+
+  <!-- BOTTOM NAVIGATION BAR KHUSUS MOBILE/HP -->
+  <nav id="bottomNavMobile" aria-label="Navigasi Bawah HP" class="lg:hidden fixed bottom-0 inset-x-0 z-40 w-full">
+    <div class="w-full bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-700 shadow-[0_-4px_20px_-6px_rgba(15,23,42,0.12)] px-2 pt-1.5 flex items-center justify-around relative" style="padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);">
+      <!-- Harian -->
+      <button type="button" id="bnav-rekap-harian" onclick="pilihHalamanMenu('rekap-harian')" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 hover:text-blue-600 transition">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="text-[10px] font-semibold leading-none">Harian</span>
+      </button>
+
+      <!-- Bulanan -->
+      <button type="button" id="bnav-rekap-bulanan" onclick="pilihHalamanMenu('rekap-bulanan')" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 hover:text-blue-600 transition">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="text-[10px] font-semibold leading-none">Bulanan</span>
+      </button>
+
+      <!-- Tombol Tengah Menonjol: Input -->
+      <div class="flex-1 flex justify-center -mt-6">
+        <button type="button" id="bnav-pencatatan" onclick="pilihHalamanMenu('pencatatan')" aria-label="Input Data Peti Kemas" class="w-13 h-13 p-3 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white shadow-lg shadow-blue-600/35 border-4 border-white dark:border-slate-800 flex items-center justify-center transition">
+          <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tahunan -->
+      <button type="button" id="bnav-rekap-tahunan" onclick="pilihHalamanMenu('rekap-tahunan')" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 hover:text-blue-600 transition">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="text-[10px] font-semibold leading-none">Tahunan</span>
+      </button>
+
+      <!-- Sheet / Pengaturan -->
+      <button type="button" id="bnav-sheet" onclick="bukaModalSpreadsheet()" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 hover:text-blue-600 transition">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+        </svg>
+        <span class="text-[10px] font-semibold leading-none">Sheet</span>
+      </button>
+    </div>
+  </nav>
 
   <script>
     /* =====================================================================
@@ -1310,12 +1359,16 @@
     const STORAGE_KEY_SHEET_URL = 'pk_dermaga_sheet_url_v3';
     const STORAGE_KEY_VESSEL_TITLE = 'pk_dermaga_vessel_title_v3';
     const STORAGE_KEY_SHIPPING_LINE = 'pk_dermaga_shipping_line_v3';
+    const STORAGE_KEY_PERIODE_MULAI = 'pk_dermaga_periode_mulai_v1';
+    const STORAGE_KEY_PERIODE_SELESAI = 'pk_dermaga_periode_selesai_v1';
     const STORAGE_KEY_THEME = 'pk_dermaga_theme_v1';
 
     let dataPetiKemas = [];
     let dataSesiHarian = [];
     let namaKapalKegiatan = '';
     let perusahaanPelayaranKegiatan = '';
+    let tanggalMulaiKegiatan = '';
+    let tanggalSelesaiKegiatan = '';
     let aksiKonfirmasiCallback = null;
 
     const SCRIPT_APPS_GOOGLE = `var ZONA_WAKTU_SKRIP = 'Asia/Makassar';
@@ -1943,6 +1996,7 @@ function doPost(e) {
     var infoSkrip = dapatkanInfoSkripAktif(ss);
     var namaKapalJudul = payload.nama_kapal || '';
     var namaPelayaranJudul = String(payload.perusahaan_pelayaran || '').toUpperCase();
+    var periodeMulaiPayload = String(payload.tanggal_mulai_kegiatan || '').trim();
     var records = Array.isArray(payload.records) ? payload.records : [];
     var rekapBulananList = Array.isArray(payload.rekap_bulanan_list)
       ? payload.rekap_bulanan_list
@@ -1954,6 +2008,9 @@ function doPost(e) {
     var petaDataPerBulan = {};
     records.forEach(function(r) {
       var kunciBulan = String(r.bulan_kegiatan || '').trim();
+      if (!kunciBulan && periodeMulaiPayload && periodeMulaiPayload.length >= 7) {
+        kunciBulan = periodeMulaiPayload.slice(0, 7);
+      }
       if (!kunciBulan) {
         var tglRef = formatNilaiSel(r.turun_tanggal || r.naik_tanggal || '');
         var mTgl = tglRef.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);
@@ -2143,7 +2200,7 @@ function doGet() {
        3. HELPER FORMAT TANGGAL, WAKTU, TEUS & BADGE
        ===================================================================== */
     function keKapital(teks) {
-      return String(teks || '').trim().toUpperCase();
+      return String(teks || '').toUpperCase();
     }
 
     function formatInputKapital(el) {
@@ -2170,12 +2227,12 @@ function doGet() {
 
       const labelTabelKapal = document.getElementById('labelJudulKapalTabel');
       const labelPelayaranTabel = document.getElementById('labelPerusahaanPelayaranTabel');
-      if (labelTabelKapal) labelTabelKapal.textContent = namaKapalKegiatan || '-';
-      if (labelPelayaranTabel) labelPelayaranTabel.textContent = perusahaanPelayaranKegiatan || '-';
+      if (labelTabelKapal) labelTabelKapal.textContent = namaKapalKegiatan.trim() || '-';
+      if (labelPelayaranTabel) labelPelayaranTabel.textContent = perusahaanPelayaranKegiatan.trim() || '-';
     }
 
     function normalisasiStatusMuatan(status) {
-      const s = keKapital(status);
+      const s = keKapital(status).trim();
       if (s === 'KOSONG') return 'KOSONG';
       if (s === 'ISI') return 'ISI';
       return '';
@@ -2338,10 +2395,63 @@ function doGet() {
 
     function tentukanBulanAwalKegiatanItem(item) {
       if (!item) return '';
+      if (item.bulan_kegiatan && /^\d{4}-\d{2}$/.test(String(item.bulan_kegiatan).trim())) {
+        return String(item.bulan_kegiatan).trim();
+      }
       const tTurun = normalisasiTanggalKeISO(item.turun_tanggal);
       const tNaik = normalisasiTanggalKeISO(item.naik_tanggal);
       const awal = tTurun || tNaik;
+      if (awal && tanggalMulaiKegiatan && tanggalSelesaiKegiatan) {
+        const mStart = normalisasiTanggalKeISO(tanggalMulaiKegiatan);
+        const mEnd = normalisasiTanggalKeISO(tanggalSelesaiKegiatan);
+        if (mStart && mEnd && awal >= mStart && awal <= mEnd) {
+          return mStart.slice(0, 7);
+        }
+      }
       return awal && awal.length >= 7 ? awal.slice(0, 7) : '';
+    }
+
+    function perbaruiInfoPeriodeLintasBulan() {
+      const elInfo = document.getElementById('infoPeriodeLintasBulan');
+      if (!elInfo) return;
+      const mStart = normalisasiTanggalKeISO(tanggalMulaiKegiatan);
+      const mEnd = normalisasiTanggalKeISO(tanggalSelesaiKegiatan);
+      if (mStart && mEnd) {
+        const ymStart = mStart.slice(0, 7);
+        const ymEnd = mEnd.slice(0, 7);
+        if (ymEnd > ymStart) {
+          elInfo.innerHTML = `Lintas bulan terdeteksi: ${formatTanggalTampil(mStart)} s.d. ${formatTanggalTampil(mEnd)} — seluruh hitungan masuk ke rekap <strong>${formatLabelBulanTahun(ymStart)}</strong>.`;
+          elInfo.className = 'text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 mt-1 font-medium';
+          return;
+        }
+        elInfo.innerHTML = `Periode aktif: ${formatTanggalTampil(mStart)} s.d. ${formatTanggalTampil(mEnd)} (Rekap <strong>${formatLabelBulanTahun(ymStart)}</strong>).`;
+        elInfo.className = 'text-[11px] text-blue-800 mt-0.5 font-medium';
+        return;
+      }
+      elInfo.innerHTML = 'Jika kegiatan menyebrang bulan (misal 29/12/2026 s.d. 03/01/2027), seluruh data otomatis masuk rekap <strong>bulan awal</strong>.';
+      elInfo.className = 'text-[11px] text-slate-600 mt-0.5';
+    }
+
+    function saatPeriodeKegiatanBerubah(dariMulai) {
+      const elMulai = document.getElementById('inputTanggalMulaiKegiatan');
+      const elSelesai = document.getElementById('inputTanggalSelesaiKegiatan');
+      let mStart = elMulai ? normalisasiTanggalKeISO(elMulai.value) : '';
+      let mEnd = elSelesai ? normalisasiTanggalKeISO(elSelesai.value) : '';
+
+      if (dariMulai && mStart && (!mEnd || mEnd < mStart)) {
+        mEnd = mStart;
+        if (elSelesai) elSelesai.value = mEnd;
+      } else if (!dariMulai && mStart && mEnd && mEnd < mStart) {
+        mEnd = mStart;
+        if (elSelesai) elSelesai.value = mEnd;
+        tampilkanToast('Tanggal selesai tidak boleh lebih awal dari tanggal mulai.');
+      }
+
+      tanggalMulaiKegiatan = mStart;
+      tanggalSelesaiKegiatan = mEnd;
+      perbaruiInfoPeriodeLintasBulan();
+      simpanKeLocalStorage();
+      renderSemua();
     }
 
     function ambilBulanRekapAktif(bulanManual) {
@@ -4998,6 +5108,8 @@ function doGet() {
       localStorage.setItem(STORAGE_KEY_SESSIONS, JSON.stringify(dataSesiHarian));
       localStorage.setItem(STORAGE_KEY_VESSEL_TITLE, namaKapalKegiatan || '');
       localStorage.setItem(STORAGE_KEY_SHIPPING_LINE, perusahaanPelayaranKegiatan || '');
+      localStorage.setItem(STORAGE_KEY_PERIODE_MULAI, tanggalMulaiKegiatan || '');
+      localStorage.setItem(STORAGE_KEY_PERIODE_SELESAI, tanggalSelesaiKegiatan || '');
     }
 
     function muatDariLocalStorage() {
@@ -5006,6 +5118,8 @@ function doGet() {
         const rawSessions = localStorage.getItem(STORAGE_KEY_SESSIONS);
         const rawVessel = localStorage.getItem(STORAGE_KEY_VESSEL_TITLE);
         const rawLine = localStorage.getItem(STORAGE_KEY_SHIPPING_LINE);
+        const rawMulai = localStorage.getItem(STORAGE_KEY_PERIODE_MULAI);
+        const rawSelesai = localStorage.getItem(STORAGE_KEY_PERIODE_SELESAI);
 
         dataPetiKemas = rawRecords ? JSON.parse(rawRecords) : [];
         if (!Array.isArray(dataPetiKemas)) dataPetiKemas = [];
@@ -5017,6 +5131,8 @@ function doGet() {
 
         namaKapalKegiatan = typeof rawVessel === 'string' ? keKapital(rawVessel) : '';
         perusahaanPelayaranKegiatan = typeof rawLine === 'string' ? keKapital(rawLine) : '';
+        tanggalMulaiKegiatan = typeof rawMulai === 'string' ? normalisasiTanggalKeISO(rawMulai) : '';
+        tanggalSelesaiKegiatan = typeof rawSelesai === 'string' ? normalisasiTanggalKeISO(rawSelesai) : '';
 
         if ((!namaKapalKegiatan || !perusahaanPelayaranKegiatan) && dataPetiKemas.length > 0) {
           const itemBerkapal = dataPetiKemas.find(function (r) {
@@ -5030,13 +5146,20 @@ function doGet() {
 
         const inputJudul = document.getElementById('inputNamaKapalJudul');
         const inputPelayaran = document.getElementById('inputPerusahaanPelayaran');
+        const inputMulai = document.getElementById('inputTanggalMulaiKegiatan');
+        const inputSelesai = document.getElementById('inputTanggalSelesaiKegiatan');
         if (inputJudul) inputJudul.value = namaKapalKegiatan;
         if (inputPelayaran) inputPelayaran.value = perusahaanPelayaranKegiatan;
+        if (inputMulai) inputMulai.value = tanggalMulaiKegiatan;
+        if (inputSelesai) inputSelesai.value = tanggalSelesaiKegiatan;
+        perbaruiInfoPeriodeLintasBulan();
       } catch (err) {
         dataPetiKemas = [];
         dataSesiHarian = [];
         namaKapalKegiatan = '';
         perusahaanPelayaranKegiatan = '';
+        tanggalMulaiKegiatan = '';
+        tanggalSelesaiKegiatan = '';
       }
     }
 
@@ -5235,6 +5358,8 @@ function doGet() {
       const bodyPayload = JSON.stringify({
         nama_kapal: namaKapalKegiatan,
         perusahaan_pelayaran: perusahaanPelayaranKegiatan,
+        tanggal_mulai_kegiatan: tanggalMulaiKegiatan,
+        tanggal_selesai_kegiatan: tanggalSelesaiKegiatan,
         records: recordsKapital,
         rekap_bulanan: rekapBulananListPayload[0] || null,
         rekap_bulanan_list: rekapBulananListPayload,
@@ -5330,7 +5455,19 @@ function doGet() {
         const hasil = await resp.json();
         if (hasil && hasil.status === 'sukses') {
           dataPetiKemas = Array.isArray(hasil.records) ? hasil.records.map(bersihkanRecordPetiKemas) : [];
-          dataSesiHarian = Array.isArray(hasil.sessions) ? hasil.sessions.map(bersihkanSesiHarian) : [];
+          const sesiDariSheet = Array.isArray(hasil.sessions) ? hasil.sessions.map(bersihkanSesiHarian) : [];
+          if (sesiDariSheet.length > 0) {
+            const petaSesi = {};
+            dataSesiHarian.forEach(function (s) {
+              const t = normalisasiTanggalKeISO(s.tanggal_bongkar);
+              if (t) petaSesi[t] = s;
+            });
+            sesiDariSheet.forEach(function (s) {
+              const t = normalisasiTanggalKeISO(s.tanggal_bongkar);
+              if (t) petaSesi[t] = Object.assign({}, petaSesi[t] || {}, s);
+            });
+            dataSesiHarian = Object.keys(petaSesi).sort().map(function (k) { return petaSesi[k]; });
+          }
 
           const recordDenganKapal = dataPetiKemas.find(function (r) {
             return Boolean(r.nama_kapal || r.perusahaan_pelayaran);
@@ -5488,21 +5625,25 @@ function doGet() {
         'pencatatan': {
           navId: 'nav-pencatatan',
           navMobileId: 'nav-mobile-pencatatan',
+          bnavId: 'bnav-pencatatan',
           sectionIds: ['bagian-kpi', 'bagian-input', 'bagian-tabel']
         },
         'rekap-harian': {
           navId: 'nav-rekap-harian',
           navMobileId: 'nav-mobile-rekap-harian',
+          bnavId: 'bnav-rekap-harian',
           sectionIds: ['bagian-rekap-harian']
         },
         'rekap-bulanan': {
           navId: 'nav-rekap-bulanan',
           navMobileId: 'nav-mobile-rekap-bulanan',
+          bnavId: 'bnav-rekap-bulanan',
           sectionIds: ['bagian-rekap-akhir']
         },
         'rekap-tahunan': {
           navId: 'nav-rekap-tahunan',
           navMobileId: 'nav-mobile-rekap-tahunan',
+          bnavId: 'bnav-rekap-tahunan',
           sectionIds: ['bagian-rekap-tahunan']
         }
       };
@@ -5569,6 +5710,21 @@ function doGet() {
           elNavMob.className = 'w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-2xs transition';
         } else {
           elNavMob.className = 'w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition';
+        }
+      });
+
+      const semuaBnavIds = [
+        'bnav-rekap-harian',
+        'bnav-rekap-bulanan',
+        'bnav-rekap-tahunan'
+      ];
+      semuaBnavIds.forEach(function (bnavId) {
+        const elBnav = document.getElementById(bnavId);
+        if (!elBnav) return;
+        if (bnavId === target.bnavId) {
+          elBnav.className = 'flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-blue-600 bg-blue-50/80 dark:bg-blue-900/30 transition';
+        } else {
+          elBnav.className = 'flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 hover:text-blue-600 transition';
         }
       });
 
