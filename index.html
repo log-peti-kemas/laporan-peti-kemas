@@ -2553,7 +2553,7 @@ function doGet() {
       renderSemua();
       tampilkanPopupSukses(
         'Tanggal Kegiatan Tersimpan',
-        `Periode kegiatan ${formatTanggalTampil(mStart)} s.d. ${formatTanggalTampil(mEnd)} berhasil disimpan.`
+        'Periode kegiatan berhasil disimpan.'
       );
 
       if (navigator.onLine && ambilWebAppUrl()) {
@@ -3201,6 +3201,10 @@ function doGet() {
       renderSemua();
       muatDataRekapHarian(tanggal);
       tampilkanToast(`Catatan peti kemas ${nomorPk} berhasil disimpan.`);
+      tampilkanPopupSukses(
+        editId ? 'Catatan Diperbarui' : 'Catatan Tersimpan',
+        `Catatan peti kemas ${nomorPk} berhasil disimpan.`
+      );
 
       if (navigator.onLine && ambilWebAppUrl()) {
         sinkronKeSpreadsheet(true);
@@ -4703,7 +4707,10 @@ function doGet() {
       tambahAntreanSinkron({ tipe: 'sessions', tanggal: tanggal, waktu: new Date().toISOString() });
       renderRekapitulasiKegiatan();
       renderRekapTahunan();
-      tampilkanToast(`Waktu kegiatan tanggal ${formatTanggalTampil(tanggal)} disimpan.`);
+      tampilkanPopupSukses(
+        'Waktu Kegiatan Tersimpan',
+        'Waktu kegiatan berhasil disimpan.'
+      );
 
       if (navigator.onLine && ambilWebAppUrl()) {
         sinkronKeSpreadsheet(true);
