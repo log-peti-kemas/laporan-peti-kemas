@@ -562,7 +562,6 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-bold text-slate-900">Grafik Arus Kontainer Tiap Bulan</h3>
-                <p class="text-xs text-slate-500 mt-0.5">Perbandingan Cargo Turun, Naik, dan Simpanan per bulan (Teus).</p>
               </div>
               <div class="flex items-center gap-2">
                 <label for="filterTahunGrafikBulanan" class="text-xs font-semibold text-slate-700">Tahun:</label>
@@ -580,7 +579,6 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
             <div>
               <h3 class="text-sm font-bold text-slate-900">Komposisi Status &amp; Jenis</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Distribusi Teus arus turun, naik &amp; simpanan pada periode terpilih.</p>
             </div>
 
             <div class="space-y-2.5">
@@ -663,9 +661,8 @@
         <form id="formPetiKemas" onsubmit="simpanCatatanPetiKemas(event)" class="px-5 pt-3.5 pb-5 space-y-4">
           <input type="hidden" id="editIdBaris" value="" />
 
-          <!-- Informasi Kapal & Perusahaan Pelayaran -->
-          <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-3.5">
-            <!-- Data Kapal & Perusahaan Pelayaran -->
+          <!-- Informasi Kapal & Perusahaan Pelayaran (Terpisah dari Periode Kegiatan) -->
+          <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
                 <p class="text-xs font-bold text-slate-800">Data Kapal &amp; Perusahaan Pelayaran</p>
@@ -691,9 +688,11 @@
                 </div>
               </div>
             </div>
+          </div>
 
-            <!-- Periode Kegiatan (Acuan Rekap Bulanan Lintas Bulan) -->
-            <div class="pt-3 border-t border-blue-200/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- Periode Kegiatan (Tanggal Kegiatan) -->
+          <div class="bg-blue-50/40 border border-blue-200 rounded-xl p-4 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
                 <p class="text-xs font-bold text-slate-800">Periode Kegiatan</p>
               </div>
@@ -718,6 +717,12 @@
                 </div>
               </div>
             </div>
+
+            <div class="flex items-center justify-center">
+              <button type="button" onclick="simpanTanggalKegiatan()" class="form-btn-seragam min-w-[210px] px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-2xs transition">
+                Simpan Tanggal Kegiatan
+              </button>
+            </div>
           </div>
 
           <!-- Waktu Kegiatan -->
@@ -725,7 +730,6 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p class="text-sm font-bold text-slate-900">Waktu Kegiatan</p>
-                <p class="text-xs text-slate-500 mt-0.5">Atur sesi waktu kerja harian yang otomatis mengikuti tanggal kegiatan di bawah.</p>
               </div>
               <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
                 Tanggal: <strong id="labelTanggalWaktuKegiatan">-</strong>
@@ -897,7 +901,6 @@
             <h2 class="text-base font-bold text-slate-900">
               <span>Tabel Data Peti Kemas</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Daftar lengkap pergerakan cargo turun dan cargo naik peti kemas.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -1184,7 +1187,6 @@
       <div class="p-5 border-b border-slate-100 flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-slate-900">Pengaturan Database Google Spreadsheet</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Target Spreadsheet &amp; Proyek Apps Script menyesuaikan otomatis dengan file Google Sheets yang terhubung.</p>
         </div>
         <button type="button" onclick="tutupModalSpreadsheet()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
           Tutup
@@ -2486,24 +2488,7 @@ function doGet() {
     }
 
     function perbaruiInfoPeriodeLintasBulan() {
-      const elInfo = document.getElementById('infoPeriodeLintasBulan');
-      if (!elInfo) return;
-      const mStart = normalisasiTanggalKeISO(tanggalMulaiKegiatan);
-      const mEnd = normalisasiTanggalKeISO(tanggalSelesaiKegiatan);
-      if (mStart && mEnd) {
-        const ymStart = mStart.slice(0, 7);
-        const ymEnd = mEnd.slice(0, 7);
-        if (ymEnd > ymStart) {
-          elInfo.innerHTML = `Lintas bulan terdeteksi: ${formatTanggalTampil(mStart)} s.d. ${formatTanggalTampil(mEnd)} — seluruh hitungan masuk ke rekap <strong>${formatLabelBulanTahun(ymStart)}</strong>.`;
-          elInfo.className = 'text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 mt-1 font-medium';
-          return;
-        }
-        elInfo.innerHTML = `Periode aktif: ${formatTanggalTampil(mStart)} s.d. ${formatTanggalTampil(mEnd)} (Rekap <strong>${formatLabelBulanTahun(ymStart)}</strong>).`;
-        elInfo.className = 'text-[11px] text-blue-800 mt-0.5 font-medium';
-        return;
-      }
-      elInfo.innerHTML = 'Jika kegiatan menyebrang bulan (misal 29/12/2026 s.d. 03/01/2027), seluruh data otomatis masuk rekap <strong>bulan awal</strong>.';
-      elInfo.className = 'text-[11px] text-slate-600 mt-0.5';
+      return;
     }
 
     function saatPeriodeKegiatanBerubah(dariMulai) {
@@ -2526,6 +2511,54 @@ function doGet() {
       perbaruiInfoPeriodeLintasBulan();
       simpanKeLocalStorage();
       renderSemua();
+    }
+
+    function simpanTanggalKegiatan() {
+      const elMulai = document.getElementById('inputTanggalMulaiKegiatan');
+      const elSelesai = document.getElementById('inputTanggalSelesaiKegiatan');
+      let mStart = elMulai ? normalisasiTanggalKeISO(elMulai.value) : '';
+      let mEnd = elSelesai ? normalisasiTanggalKeISO(elSelesai.value) : '';
+
+      if (!mStart && !mEnd) {
+        tampilkanPopupSukses('Periode Dikosongkan', 'Tanggal mulai dan selesai kegiatan telah dikosongkan.');
+        tanggalMulaiKegiatan = '';
+        tanggalSelesaiKegiatan = '';
+        perbaruiInfoPeriodeLintasBulan();
+        simpanKeLocalStorage();
+        renderSemua();
+        return;
+      }
+
+      if (mStart && !mEnd) {
+        mEnd = mStart;
+        if (elSelesai) elSelesai.value = mEnd;
+      } else if (!mStart && mEnd) {
+        mStart = mEnd;
+        if (elMulai) elMulai.value = mStart;
+      } else if (mEnd < mStart) {
+        mEnd = mStart;
+        if (elSelesai) elSelesai.value = mEnd;
+      }
+
+      tanggalMulaiKegiatan = mStart;
+      tanggalSelesaiKegiatan = mEnd;
+      perbaruiInfoPeriodeLintasBulan();
+      simpanKeLocalStorage();
+      tambahAntreanSinkron({
+        tipe: 'periode_kegiatan',
+        mulai: mStart,
+        selesai: mEnd,
+        waktu: new Date().toISOString()
+      });
+      renderSemua();
+      tampilkanPopupSukses(
+        'Tanggal Kegiatan Tersimpan',
+        `Periode kegiatan ${formatTanggalTampil(mStart)} s.d. ${formatTanggalTampil(mEnd)} berhasil disimpan.`
+      );
+
+      if (navigator.onLine && ambilWebAppUrl()) {
+        sinkronKeSpreadsheet(true);
+      }
     }
 
     function ambilBulanRekapAktif(bulanManual) {
