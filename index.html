@@ -1295,24 +1295,56 @@
 
   <!-- MODAL KONFIRMASI KUSTOM -->
   <div id="modalKonfirmasi" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-2xs">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 border border-slate-200 shadow-xl space-y-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-200 shadow-xl space-y-4">
       <div>
         <h3 id="judulKonfirmasi" class="text-base font-bold text-slate-900">Konfirmasi</h3>
         <p id="pesanKonfirmasi" class="text-sm text-slate-600 mt-1">Apakah Anda yakin ingin melanjutkan?</p>
       </div>
-      <div class="flex justify-end gap-2">
-        <button type="button" onclick="tutupModalKonfirmasi()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="tutupModalKonfirmasi()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
           Batal
         </button>
-        <button type="button" id="btnYaKonfirmasi" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs transition">
+        <button type="button" id="btnYaKonfirmasi" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition">
           Ya, Lanjutkan
         </button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFIKASI -->
-  <div id="toastNotifikasi" class="fixed bottom-24 lg:bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg">
+  <!-- MODAL POPUP LOADING AKTIF (LAPTOP/DESKTOP & MOBILE) -->
+  <div id="modalPopupLoading" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-2xs">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-200 shadow-xl space-y-4 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+        <svg class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+        </svg>
+      </div>
+      <div>
+        <h3 id="judulPopupLoading" class="text-base font-bold text-slate-900">Memproses...</h3>
+        <p id="pesanPopupLoading" class="text-sm text-slate-600 mt-1">Mohon tunggu sebentar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POPUP SUKSES (BISA DIKLIK) -->
+  <div id="modalPopupSukses" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-2xs" onclick="if (event.target === this) tutupModalPopupSukses()">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-200 shadow-xl space-y-4 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div>
+        <h3 id="judulPopupSukses" class="text-base font-bold text-slate-900">Berhasil</h3>
+        <p id="pesanPopupSukses" class="text-sm text-slate-600 mt-1">Operasi berhasil diselesaikan.</p>
+      </div>
+      <div class="flex justify-center pt-1">
+        <button type="button" onclick="tutupModalPopupSukses()" class="w-full sm:w-auto min-w-[140px] px-6 py-3 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold text-sm shadow-2xs transition cursor-pointer">
+          OK
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- BOTTOM NAVIGATION BAR KHUSUS MOBILE/HP -->
@@ -2111,6 +2143,24 @@ function doGet() {
     var infoSkrip = dapatkanInfoSkripAktif(ss);
     var semuaSheet = ss.getSheets();
     var records = [];
+    var petaSessions = {};
+
+    function konversiTglIndoKeISO(tglStr) {
+      var s = formatNilaiSel(tglStr);
+      var m = s.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);
+      if (m) return m[3] + '-' + m[2] + '-' + m[1];
+      return '';
+    }
+
+    function ekstrakRentangJam(teksJam) {
+      var teks = String(teksJam || '').trim();
+      var m = teks.match(/(\\d{1,2}[.:]\\d{1,2})\\s*[-–]\\s*(\\d{1,2}[.:]\\d{1,2})/);
+      if (!m) return { mulai: '', selesai: '' };
+      return {
+        mulai: formatWaktuSel(m[1]),
+        selesai: formatWaktuSel(m[2])
+      };
+    }
 
     semuaSheet.forEach(function(sh) {
       var namaSh = sh.getName();
@@ -2121,6 +2171,7 @@ function doGet() {
       var namaKapalHeader = String((rowsData[0] && rowsData[0][1]) || '');
       var pelayaranHeader = String((rowsData[1] && rowsData[1][1]) || '').toUpperCase();
 
+      var tanggalAktifSesi = '';
       for (var i = 6; i < rowsData.length; i++) {
         var r = rowsData[i];
         var col0 = String(r[0] || '').trim();
@@ -2152,6 +2203,53 @@ function doGet() {
           status: (nTgl && nTgl !== '-') ? 'Selesai' : 'Simpanan'
         });
       }
+
+      // Ambil juga Jam Pertama & Jam Kedua dari bagian Rekapitulasi Bulanan pada sheet
+      for (var j = 0; j < rowsData.length; j++) {
+        var rowS = rowsData[j];
+        var c0 = String(rowS[0] || '').trim();
+        var c1 = String(rowS[1] || '').trim();
+
+        var isoC0 = konversiTglIndoKeISO(c0);
+        if (isoC0) {
+          tanggalAktifSesi = isoC0;
+          if (!petaSessions[tanggalAktifSesi]) {
+            petaSessions[tanggalAktifSesi] = {
+              tanggal_bongkar: tanggalAktifSesi,
+              tanggal_h_plus_1: '',
+              sesi_1_mulai: '',
+              sesi_1_selesai: '',
+              sesi_2_mulai: '',
+              sesi_2_selesai: ''
+            };
+          }
+        }
+
+        if (tanggalAktifSesi && c1) {
+          var c1Lower = c1.toLowerCase();
+          if (c1Lower.indexOf('jam pertama') !== -1) {
+            var j1 = ekstrakRentangJam(c1);
+            if (j1.mulai || j1.selesai) {
+              petaSessions[tanggalAktifSesi].sesi_1_mulai = j1.mulai;
+              petaSessions[tanggalAktifSesi].sesi_1_selesai = j1.selesai;
+            }
+          } else if (c1Lower.indexOf('jam kedua') !== -1) {
+            var j2 = ekstrakRentangJam(c1);
+            if (j2.mulai || j2.selesai) {
+              petaSessions[tanggalAktifSesi].sesi_2_mulai = j2.mulai;
+              petaSessions[tanggalAktifSesi].sesi_2_selesai = j2.selesai;
+            }
+          }
+        }
+
+        if (c0.toLowerCase().indexOf('total ') === 0) {
+          tanggalAktifSesi = '';
+        }
+      }
+    });
+
+    var sessions = Object.keys(petaSessions).sort().map(function(k) {
+      return petaSessions[k];
     });
 
     return buatResponsJSON({
@@ -2160,7 +2258,7 @@ function doGet() {
       proyek: infoSkrip.proyek,
       script_id: infoSkrip.script_id,
       records: records,
-      sessions: []
+      sessions: sessions
     });
   } catch (err) {
     return buatResponsJSON({
@@ -5385,7 +5483,7 @@ function doGet() {
       try {
         if (!diam) {
           setStatusKoneksiSheetModal('Mengirim data ke Google Spreadsheet...', 'text-blue-700 font-medium');
-          tampilkanToast('Mengirim data ke Spreadsheet...');
+          tampilkanPopupLoading('Mengirim Data...', 'Sedang mengirim data ke Google Spreadsheet, mohon tunggu...');
         }
         const resp = await fetch(url, {
           method: 'POST',
@@ -5405,17 +5503,23 @@ function doGet() {
           simpanAntreanSinkron([]);
           const namaFileSheet = jsonHasil.spreadsheet || 'REKAPITULASI PETI KEMAS';
           if (!diam) {
+            tutupPopupLoading();
             setStatusKoneksiSheetModal(
               `Berhasil tersimpan ke "${namaFileSheet}" (${jsonHasil.total_records || 0} peti kemas).`,
               'text-emerald-700 font-semibold'
             );
             tampilkanToast(`Berhasil tersimpan ke "${namaFileSheet}".`);
+            tampilkanPopupSukses(
+              'Kirim Data Berhasil',
+              `Data berhasil dikirim dan tersimpan ke "${namaFileSheet}" (${jsonHasil.total_records || 0} peti kemas).`
+            );
           }
           return;
         }
 
         if (jsonHasil && jsonHasil.status === 'gagal') {
           if (!diam) {
+            tutupPopupLoading();
             setStatusKoneksiSheetModal('Apps Script menolak data: ' + (jsonHasil.pesan || 'Kesalahan server'), 'text-rose-700 font-semibold');
             tampilkanToast('Apps Script menolak data.');
           }
@@ -5424,8 +5528,13 @@ function doGet() {
 
         simpanAntreanSinkron([]);
         if (!diam) {
+          tutupPopupLoading();
           setStatusKoneksiSheetModal('Data dikirim ke Google Spreadsheet.', 'text-emerald-700 font-semibold');
           tampilkanToast('Data dikirim ke Google Spreadsheet.');
+          tampilkanPopupSukses(
+            'Kirim Data Berhasil',
+            'Data berhasil dikirim ke Google Spreadsheet.'
+          );
         }
       } catch (err) {
         try {
@@ -5437,11 +5546,17 @@ function doGet() {
           });
           simpanAntreanSinkron([]);
           if (!diam) {
+            tutupPopupLoading();
             setStatusKoneksiSheetModal('Permintaan kirim terkirim (mode latar).', 'text-emerald-700 font-medium');
             tampilkanToast('Permintaan kirim terkirim (mode latar).');
+            tampilkanPopupSukses(
+              'Kirim Data Berhasil',
+              'Permintaan kirim data telah terkirim ke Google Spreadsheet.'
+            );
           }
         } catch (errFallback) {
           if (!diam) {
+            tutupPopupLoading();
             setStatusKoneksiSheetModal('Gagal mengirim: ' + errFallback.message, 'text-rose-700 font-semibold');
             tampilkanToast('Gagal mengirim ke Spreadsheet.');
           }
@@ -5464,7 +5579,7 @@ function doGet() {
 
       try {
         setStatusKoneksiSheetModal('Memuat data dari Google Spreadsheet...', 'text-blue-700 font-medium');
-        tampilkanToast('Memuat data dari Google Spreadsheet...');
+        tampilkanPopupLoading('Memuat Data...', 'Sedang memuat data dari Google Spreadsheet, mohon tunggu...');
         const pemisah = url.includes('?') ? '&' : '?';
         const resp = await fetch(`${url}${pemisah}_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
         const hasil = await resp.json();
@@ -5504,13 +5619,20 @@ function doGet() {
           simpanAntreanSinkron([]);
           renderSemua();
           muatDataRekapHarian(document.getElementById('filterTanggalRekapHarian').value || tanggalHariIniISO());
+          tutupPopupLoading();
           setStatusKoneksiSheetModal(`Berhasil memuat ${dataPetiKemas.length} data peti kemas.`, 'text-emerald-700 font-semibold');
           tampilkanToast('Data berhasil dimuat ulang dari Spreadsheet.');
+          tampilkanPopupSukses(
+            'Muat Ulang Berhasil',
+            `Berhasil memuat ${dataPetiKemas.length} data peti kemas beserta sesi jam kegiatan dari Google Spreadsheet.`
+          );
         } else {
+          tutupPopupLoading();
           setStatusKoneksiSheetModal('Respons Spreadsheet tidak valid.', 'text-rose-700 font-semibold');
           tampilkanToast('Respons Spreadsheet tidak valid.');
         }
       } catch (err) {
+        tutupPopupLoading();
         setStatusKoneksiSheetModal('Gagal memuat dari Spreadsheet. Periksa izin akses Web App.', 'text-rose-700 font-semibold');
         tampilkanToast('Gagal memuat dari Spreadsheet.');
       }
@@ -5790,15 +5912,50 @@ function doGet() {
       modal.classList.remove('flex');
     }
 
+    function tampilkanPopupLoading(judul, pesan) {
+      const elJudul = document.getElementById('judulPopupLoading');
+      const elPesan = document.getElementById('pesanPopupLoading');
+      const modal = document.getElementById('modalPopupLoading');
+      if (elJudul) elJudul.textContent = judul || 'Memproses...';
+      if (elPesan) elPesan.textContent = pesan || 'Mohon tunggu sebentar.';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function tutupPopupLoading() {
+      const modal = document.getElementById('modalPopupLoading');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function tampilkanPopupSukses(judul, pesan) {
+      const elJudul = document.getElementById('judulPopupSukses');
+      const elPesan = document.getElementById('pesanPopupSukses');
+      const modal = document.getElementById('modalPopupSukses');
+      if (elJudul) elJudul.textContent = judul || 'Berhasil';
+      if (elPesan) elPesan.textContent = pesan || 'Operasi berhasil diselesaikan.';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function tutupModalPopupSukses() {
+      const modal = document.getElementById('modalPopupSukses');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
     let timerToast = null;
     function tampilkanToast(pesan) {
-      const toast = document.getElementById('toastNotifikasi');
-      toast.textContent = pesan;
-      toast.classList.remove('hidden');
-      if (timerToast) clearTimeout(timerToast);
-      timerToast = setTimeout(function () {
-        toast.classList.add('hidden');
-      }, 3200);
+      // Dinonaktifkan agar popup toast tidak muncul di desktop maupun mobile
+      return;
     }
 
     function terapkanTema(isDark) {
