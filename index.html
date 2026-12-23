@@ -354,6 +354,11 @@
       background-color: #334155 !important;
     }
   </style>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./peti-kemas.png">
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col lg:flex-row">
 
@@ -6037,5 +6042,15 @@ function doGet() {
       tampilkanToast(modeBaruGelap ? 'Mode gelap diaktifkan.' : 'Mode terang diaktifkan.');
     }
   </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('Service worker gagal didaftarkan:', err);
+      });
+    });
+  }
+</script>
 </body>
 </html>
