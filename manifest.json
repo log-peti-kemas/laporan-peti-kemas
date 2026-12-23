@@ -1,0 +1,25 @@
+{
+  "name": "Log Peti Kemas",
+  "short_name": "Peti Kemas",
+  "description": "Aplikasi pencatatan log peti kemas terhubung ke Google Sheet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./peti-kemas.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./peti-kemas.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
