@@ -4192,47 +4192,47 @@ function doGet() {
               type="button"
               onclick="renderDashboard('${ymBulan}')"
               title="${b.namaBulan} ${tahunGrafikAktif} — Turun: ${totalTurun} | Naik: ${totalNaik} | Simpanan: ${totalSimpanan} Teus"
-              class="group flex flex-col items-center flex-1 min-w-[36px] h-full pt-1 px-0.5 rounded-lg transition focus:outline-none hover:bg-blue-50/70 hover:ring-1 hover:ring-blue-300"
+              class="group flex flex-col items-center flex-1 min-w-0 h-full pt-1 px-0 sm:px-0.5 rounded-lg transition focus:outline-none hover:bg-blue-50/70 hover:ring-1 hover:ring-blue-300"
             >
-              <div class="w-full flex-1 flex items-end justify-center gap-0.5 px-0.5">
+              <div class="w-full flex-1 flex items-end justify-center gap-px sm:gap-0.5 px-0 sm:px-0.5">
                 <!-- Turun -->
-                <div class="w-2 sm:w-2.5 h-full flex flex-col justify-end items-center">
-                  <span style="font-size: 9px !important; line-height: 1 !important;" class="font-bold mb-0.5 ${totalTurun > 0 ? 'text-rose-600' : 'text-transparent'}">${totalTurun}</span>
+                <div class="w-1.5 sm:w-2.5 h-full flex flex-col justify-end items-center">
+                  <span style="font-size: 8px !important; line-height: 1 !important;" class="font-bold mb-0.5 ${totalTurun > 0 ? 'text-rose-600' : 'text-transparent'}">${totalTurun}</span>
                   <div class="w-full rounded-t-xs bg-rose-500 transition-all duration-300" style="height: ${tinggiTurunPersen}%"></div>
                 </div>
                 <!-- Naik -->
-                <div class="w-2 sm:w-2.5 h-full flex flex-col justify-end items-center">
-                  <span style="font-size: 9px !important; line-height: 1 !important;" class="font-bold mb-0.5 ${totalNaik > 0 ? 'text-emerald-600' : 'text-transparent'}">${totalNaik}</span>
+                <div class="w-1.5 sm:w-2.5 h-full flex flex-col justify-end items-center">
+                  <span style="font-size: 8px !important; line-height: 1 !important;" class="font-bold mb-0.5 ${totalNaik > 0 ? 'text-emerald-600' : 'text-transparent'}">${totalNaik}</span>
                   <div class="w-full rounded-t-xs bg-emerald-500 transition-all duration-300" style="height: ${tinggiNaikPersen}%"></div>
                 </div>
                 <!-- Simpanan -->
-                <div class="w-2 sm:w-2.5 h-full flex flex-col justify-end items-center">
-                  <span style="font-size: 9px !important; line-height: 1 !important;" class="font-bold mb-0.5 ${totalSimpanan > 0 ? 'text-amber-600' : 'text-transparent'}">${totalSimpanan}</span>
+                <div class="w-1.5 sm:w-2.5 h-full flex flex-col justify-end items-center">
+                  <span style="font-size: 8px !important; line-height: 1 !important;" class="font-bold mb-0.5 ${totalSimpanan > 0 ? 'text-amber-600' : 'text-transparent'}">${totalSimpanan}</span>
                   <div class="w-full rounded-t-xs bg-amber-400 transition-all duration-300" style="height: ${tinggiSimpananPersen}%"></div>
                 </div>
               </div>
-              <span style="font-size: 10px !important; line-height: 1.2 !important;" class="mt-1.5 font-bold ${sedangDipilih ? 'text-blue-700' : 'text-slate-700'}">${b.namaBulan.slice(0, 3)}</span>
+              <span style="font-size: 8.5px !important; line-height: 1.1 !important;" class="mt-1.5 font-bold truncate max-w-full ${sedangDipilih ? 'text-blue-700' : 'text-slate-700'}">${b.namaBulan.slice(0, 3)}</span>
             </button>
           `;
         }).join('');
 
         containerGrafikBulanan.innerHTML = `
-          <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+          <div class="rounded-xl border border-slate-200 bg-white p-2 sm:p-3 space-y-2">
             <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-semibold text-slate-600">
               <span style="font-size: 10px !important; line-height: 1.2 !important;" class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-xs bg-rose-500 inline-block"></span>Turun</span>
               <span style="font-size: 10px !important; line-height: 1.2 !important;" class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-xs bg-emerald-500 inline-block"></span>Naik</span>
               <span style="font-size: 10px !important; line-height: 1.2 !important;" class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-xs bg-amber-400 inline-block"></span>Simpanan</span>
             </div>
 
-            <div class="overflow-x-auto pb-1">
-              <div class="flex items-stretch gap-1.5 h-40 min-w-[460px]">
-                <div class="flex flex-col justify-between text-[9px] font-semibold text-slate-400 pr-1 py-4 text-right select-none shrink-0">
-                  <span>${nilaiMaxBatang}</span>
-                  <span>${setengahMax}</span>
-                  <span>0</span>
+            <div class="w-full pb-1">
+              <div class="flex items-stretch gap-1 sm:gap-1.5 h-40 w-full">
+                <div class="flex flex-col justify-between font-semibold text-slate-400 pr-0.5 sm:pr-1 py-4 text-right select-none shrink-0" style="font-size: 8px !important;">
+                  <span style="font-size: 8px !important;">${nilaiMaxBatang}</span>
+                  <span style="font-size: 8px !important;">${setengahMax}</span>
+                  <span style="font-size: 8px !important;">0</span>
                 </div>
 
-                <div class="relative flex-1 flex items-end gap-0.5 border-b border-l border-slate-200 pb-1 pl-1">
+                <div class="relative flex-1 min-w-0 flex items-end gap-px sm:gap-0.5 border-b border-l border-slate-200 pb-1 pl-0.5 sm:pl-1">
                   <div class="pointer-events-none absolute inset-x-0 top-5 border-t border-dashed border-slate-100"></div>
                   <div class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-slate-100"></div>
                   ${kolomBatangHTML}
